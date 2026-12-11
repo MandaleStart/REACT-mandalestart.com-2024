@@ -75,8 +75,7 @@ export const listBillingAudit = (filters = {}) => {
   );
   return adminRequest(`/api/admin/audit${query.size ? `?${query}` : ''}`);
 };
-export const listUnappliedMercadoPagoPayments = () =>
-  adminRequest('/api/admin/unapplied-payments');
+export const listUnappliedMercadoPagoPayments = () => adminRequest('/api/admin/unapplied-payments');
 export const applyUnappliedMercadoPagoPayment = (id, invoiceId) =>
   adminRequest(`/api/admin/unapplied-payments/${encodeURIComponent(id)}/apply`, {
     method: 'POST',

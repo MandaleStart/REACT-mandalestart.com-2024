@@ -18,11 +18,15 @@ const Services = () => {
   useEffect(() => {
     let active = true;
     getPublicBillingPlans()
-      .then((result) => { if (active) setPlans(result); })
+      .then((result) => {
+        if (active) setPlans(result);
+      })
       .catch((error) => {
         console.warn('No se pudieron cargar los planes públicos:', error);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -64,9 +68,16 @@ const Services = () => {
                 <strong>{formatMoneyCents(plan.amount_cents, plan.currency)}</strong>
                 <span>{formatBillingPeriod(plan.billing_period)}</span>
                 {plan.features.length > 0 && (
-                  <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                  <ul>
+                    {plan.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
                 )}
-                <a className="primary-button" href={mailtoUrl(contact, `Quiero contratar el plan ${plan.name}`)}>
+                <a
+                  className="primary-button"
+                  href={mailtoUrl(contact, `Quiero contratar el plan ${plan.name}`)}
+                >
                   Contratar
                 </a>
               </article>
@@ -75,30 +86,26 @@ const Services = () => {
         </section>
       )}
       <section className="services-list">
-        {serviceCatalog.map(
-          ({ slug, icon, title, category, description, accent }) => (
-            <article key={slug} className={`service-showcase ${accent}`}>
-              <div className="service-showcase-top">
-                <span className="service-mini-icon">
-                  <SiteIcon name={icon} />
-                </span>
-                <span className="service-chip">{category}</span>
-              </div>
+        {serviceCatalog.map(({ slug, icon, title, category, description, accent }) => (
+          <article key={slug} className={`service-showcase ${accent}`}>
+            <div className="service-showcase-top">
+              <span className="service-mini-icon">
+                <SiteIcon name={icon} />
+              </span>
+              <span className="service-chip">{category}</span>
+            </div>
 
-              <h2>{title}</h2>
-              <p>{description}</p>
+            <h2>{title}</h2>
+            <p>{description}</p>
 
-              <div className="service-meta">
-                <strong>
-                  {planSlugs.has(slug) ? 'Planes disponibles' : 'Presupuesto a medida'}
-                </strong>
-                <Link to={`/services/${slug}`} className="service-link">
-                  Ver qué incluye
-                </Link>
-              </div>
-            </article>
-          ),
-        )}
+            <div className="service-meta">
+              <strong>{planSlugs.has(slug) ? 'Planes disponibles' : 'Presupuesto a medida'}</strong>
+              <Link to={`/services/${slug}`} className="service-link">
+                Ver qué incluye
+              </Link>
+            </div>
+          </article>
+        ))}
       </section>
       <section className="services-guide">
         <div className="section-heading left-align">

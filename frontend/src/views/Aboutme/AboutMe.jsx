@@ -19,13 +19,13 @@ const AboutMe = () => {
           <span className="eyebrow">Sobre mí</span>
           <h1>Soy Nicolás. Hago webs y me ocupo de todo lo que las hace funcionar.</h1>
           <p>
-            Trabajo con personas y negocios de todo Uruguay. A veces el proyecto empieza con una
-            web nueva; otras, con algo que dejó de funcionar o que hay que ordenar.
+            Trabajo con personas y negocios de todo Uruguay. A veces el proyecto empieza con una web
+            nueva; otras, con algo que dejó de funcionar o que hay que ordenar.
           </p>
           <p>
             Soy desarrollador frontend, formado en Jóvenes a Programar de Ceibal. Además de
-            programar, me encargo de hosting, redes y servidores, así que no tenés que coordinar
-            con tres proveedores distintos.
+            programar, me encargo de hosting, redes y servidores, así que no tenés que coordinar con
+            tres proveedores distintos.
           </p>
         </div>
 
@@ -57,9 +57,7 @@ const AboutMe = () => {
 
           <div className="cta-box">
             <span>¿Tenés algo en mente?</span>
-            <strong>
-              Contame qué querés lograr o qué no funciona y vemos los próximos pasos.
-            </strong>
+            <strong>Contame qué querés lograr o qué no funciona y vemos los próximos pasos.</strong>
           </div>
         </div>
       </section>
@@ -71,8 +69,8 @@ const AboutMe = () => {
         </div>
         <div className="about-story-copy">
           <p>
-            Uso HTML, CSS, JavaScript y React, y también Node.js, Express, Firebase y bases de datos.
-            Elijo las herramientas según lo que tu proyecto necesita, no al revés.
+            Uso HTML, CSS, JavaScript y React, y también Node.js, Express, Firebase y bases de
+            datos. Elijo las herramientas según lo que tu proyecto necesita, no al revés.
           </p>
           <p>
             Si ya tenés un sitio, un dominio o un proveedor, primero reviso lo que hay y recién

@@ -83,7 +83,8 @@ const ClientArea = () => {
       };
     }
 
-    if (!clientData) return { services: 0, expiresSoon: 0, overdue: 0, projects: 0, pendingMilestones: 0 };
+    if (!clientData)
+      return { services: 0, expiresSoon: 0, overdue: 0, projects: 0, pendingMilestones: 0 };
 
     const projects = Array.isArray(clientData.projects) ? clientData.projects : [];
     return {
@@ -102,7 +103,7 @@ const ClientArea = () => {
           (project.status === 'completed'
             ? 0
             : (project.milestones || []).filter((milestone) => milestone.status !== 'completed')
-              .length),
+                .length),
         0,
       ),
     };

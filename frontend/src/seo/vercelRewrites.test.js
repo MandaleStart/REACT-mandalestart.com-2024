@@ -4,14 +4,13 @@ import test from 'node:test';
 
 const config = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8'));
 
-test('Vercel rewrites nested client, admin, and legacy configuration routes to the SPA', () => {
-  const rewrites = new Map(config.rewrites.map(({ source, destination }) => [source, destination]));
+test('Vercel does not rewrite retired admin and client portal URLs', () => {
+  const rewrites = config.rewrites || [];
+  const privateRoutePrefixes = ['/admin', '/administracion', '/client-area', '/area-cliente'];
 
-  for (const route of [
-    '/area-cliente/:path*',
-    '/administracion/:path*',
-    '/configuraciones/:path*',
-  ]) {
-    assert.equal(rewrites.get(route), '/index.html', `Missing SPA rewrite for ${route}`);
-  }
+  assert.ok(
+    rewrites.every(
+      ({ source }) => !privateRoutePrefixes.some((prefix) => source.startsWith(prefix)),
+    ),
+  );
 });

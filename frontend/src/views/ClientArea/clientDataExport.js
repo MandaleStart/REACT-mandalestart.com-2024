@@ -1,8 +1,6 @@
 function pick(value, fields) {
   return Object.fromEntries(
-    fields
-      .filter((field) => value?.[field] !== undefined)
-      .map((field) => [field, value[field]]),
+    fields.filter((field) => value?.[field] !== undefined).map((field) => [field, value[field]]),
   );
 }
 
@@ -15,14 +13,7 @@ const profileFields = [
   'billing_email',
   'billing_address',
 ];
-const projectFields = [
-  'id',
-  'title',
-  'description',
-  'status',
-  'startDate',
-  'targetDate',
-];
+const projectFields = ['id', 'title', 'description', 'status', 'startDate', 'targetDate'];
 const subscriptionFields = [
   'id',
   'service_type',

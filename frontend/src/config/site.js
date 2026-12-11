@@ -15,8 +15,6 @@ export const SITE = {
     about: 'Sobre mí',
     contact: 'Contacto',
     services: 'Servicios',
-    more: 'Más',
-    clientArea: 'Ingresar',
   },
   home: {
     heroTitle: 'Tu web, tu dominio y tu correo,',
@@ -35,7 +33,8 @@ export const SITE = {
     faqLabel: 'Antes de escribirme',
     faqHeadline: 'Preguntas frecuentes',
     ctaBandLabel: '¿Hablamos?',
-    ctaBandHeadline: 'Contame qué querés lograr o qué no está funcionando. Te respondo con los próximos pasos.',
+    ctaBandHeadline:
+      'Contame qué querés lograr o qué no está funcionando. Te respondo con los próximos pasos.',
     ctaBandButton: 'Escribime',
   },
   services: {

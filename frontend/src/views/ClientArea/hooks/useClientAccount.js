@@ -106,12 +106,19 @@ export default function useClientAccount() {
         });
         setClientData(account);
         setSubscriptions(clientSubscriptions);
-        setDashboardData(dashboard || {
-          overview: { totalServices: 0, activeServices: 0, totalProjects: 0, upcomingMilestones: 0 },
-          alerts: [],
-          activeServices: [],
-          nextMilestone: null,
-        });
+        setDashboardData(
+          dashboard || {
+            overview: {
+              totalServices: 0,
+              activeServices: 0,
+              totalProjects: 0,
+              upcomingMilestones: 0,
+            },
+            alerts: [],
+            activeServices: [],
+            nextMilestone: null,
+          },
+        );
         setProfileForm({
           name: account.name || '',
           phone: account.phone || '',

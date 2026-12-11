@@ -3,6 +3,10 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   frontend:
@@ -24,7 +28,12 @@ jobs:
       - run: npm test
       - run: npm run lint
       - run: npm run format:check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - run: npm run build
+        env:
+          VITE_SITE_URL: https://mandalestart.com
+          VITE_INDEXABLE_SITE: 'true'
 
   backend:
     runs-on: ubuntu-latest

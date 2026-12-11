@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useContact } from '../../../config/useContact';
-import { whatsappUrl } from '../../../config/site';
+import { mailtoUrl, whatsappUrl } from '../../../config/site';
 import useServiceCatalog from '../../../data/useServiceCatalog';
 import { submitContactMessage } from '../../../services/contactApi';
 import { getContactServiceOptions } from './contactServiceOptions.js';
@@ -160,8 +160,10 @@ const MailBox = () => {
       <button type="submit" className="Btn_Send" disabled={submitting}>
         {submitting ? 'Enviando...' : 'Enviar consulta'}
       </button>
-      {/* TODO(owner): confirmar que el tiempo de respuesta esperado sea menos de 24 h hábiles. */}
-      <small className="contact-field-help">Respondo en menos de 24 h hábiles.</small>
+      <small className="contact-field-help">
+        Si el formulario no está disponible, escribime a{' '}
+        <a href={mailtoUrl(contact)}>{contact.email}</a>.
+      </small>
       {contact.phone && (
         <button type="button" className="secondary-button" onClick={handleWhatsApp}>
           Continuar por WhatsApp

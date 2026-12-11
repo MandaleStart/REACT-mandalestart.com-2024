@@ -42,9 +42,7 @@ export default function BillingDashboard({ dashboard, clients, users, usersError
       })
       .catch((loadError) => {
         if (active) {
-          setReceivablesError(
-            loadError.message || 'No pude cargar el saldo pendiente de cobro.',
-          );
+          setReceivablesError(loadError.message || 'No pude cargar el saldo pendiente de cobro.');
         }
       })
       .finally(() => {
@@ -84,8 +82,8 @@ export default function BillingDashboard({ dashboard, clients, users, usersError
       )}
       {dashboard?.unapplied_payments_ready === false && (
         <div className="admin-feedback warning" role="status">
-          Falta aplicar la migración de pagos pendientes de revisión. Ejecutá
-          {' '}<code>npm run db:migrate</code> en el backend para habilitar este indicador.
+          Falta aplicar la migración de pagos pendientes de revisión. Ejecutá{' '}
+          <code>npm run db:migrate</code> en el backend para habilitar este indicador.
         </div>
       )}
       {dashboard?.webhook_backlog?.alert && (
@@ -218,7 +216,9 @@ export default function BillingDashboard({ dashboard, clients, users, usersError
                 <tbody>
                   {(receivables.invoices || []).map((invoice) => (
                     <tr key={invoice.id}>
-                      <td><Link to="/administracion/invoices">{invoice.number}</Link></td>
+                      <td>
+                        <Link to="/administracion/invoices">{invoice.number}</Link>
+                      </td>
                       <td>{invoice.client_name}</td>
                       <td>{invoice.due_on || 'Sin fecha'}</td>
                       <td>
@@ -230,7 +230,9 @@ export default function BillingDashboard({ dashboard, clients, users, usersError
                     </tr>
                   ))}
                   {receivables.invoices?.length === 0 && (
-                    <tr><td colSpan="5">No hay saldos pendientes.</td></tr>
+                    <tr>
+                      <td colSpan="5">No hay saldos pendientes.</td>
+                    </tr>
                   )}
                 </tbody>
               </table>
@@ -246,7 +248,8 @@ export default function BillingDashboard({ dashboard, clients, users, usersError
                     return (
                       <small key={bucket}>
                         {bucket} días: {formatMoneyCents(row?.amount_cents || 0, total.currency)}
-                        {' · '}{row?.invoice_count || 0} facturas
+                        {' · '}
+                        {row?.invoice_count || 0} facturas
                       </small>
                     );
                   })}

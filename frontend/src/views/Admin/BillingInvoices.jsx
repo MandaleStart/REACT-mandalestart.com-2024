@@ -52,13 +52,15 @@ const invoiceStatusLabels = {
 };
 
 function formatPaymentMethod(method) {
-  return {
-    transfer: 'Transferencia',
-    cash: 'Efectivo',
-    mercadopago: 'Mercado Pago',
-    paypal: 'PayPal',
-    other: 'Otro',
-  }[method] || method;
+  return (
+    {
+      transfer: 'Transferencia',
+      cash: 'Efectivo',
+      mercadopago: 'Mercado Pago',
+      paypal: 'PayPal',
+      other: 'Otro',
+    }[method] || method
+  );
 }
 
 export default function BillingInvoices({ clients }) {
@@ -313,9 +315,7 @@ export default function BillingInvoices({ clients }) {
     event.preventDefault();
     setPage(0);
     setActiveFilters(
-      Object.fromEntries(
-        Object.entries(filterInputs).filter(([, value]) => value !== ''),
-      ),
+      Object.fromEntries(Object.entries(filterInputs).filter(([, value]) => value !== '')),
     );
   };
 
@@ -493,7 +493,9 @@ export default function BillingInvoices({ clients }) {
           />
         </label>
         <div className="billing-invoice-filter-actions">
-          <button type="submit" className="primary-button">Buscar</button>
+          <button type="submit" className="primary-button">
+            Buscar
+          </button>
           <button type="button" className="admin-secondary-button" onClick={clearFilters}>
             Limpiar
           </button>
@@ -505,9 +507,7 @@ export default function BillingInvoices({ clients }) {
           <header className="admin-panel-heading">
             <div>
               <span className="eyebrow">Detalle de factura</span>
-              <h3 id="invoice-detail-heading">
-                {invoiceDetail?.number || 'Cargando factura…'}
-              </h3>
+              <h3 id="invoice-detail-heading">{invoiceDetail?.number || 'Cargando factura…'}</h3>
             </div>
             <button
               type="button"
@@ -547,35 +547,84 @@ export default function BillingInvoices({ clients }) {
               </div>
               {detailTab === 'summary' && (
                 <dl className="billing-invoice-summary">
-                  <div><dt>Cliente</dt><dd>{clients.find((client) => client.id === invoiceDetail.client_id)?.name || 'Cliente'}</dd></div>
-                  <div><dt>Estado</dt><dd>{invoiceStatusLabels[invoiceDetail.status] || invoiceDetail.status}</dd></div>
-                  <div><dt>Emitida</dt><dd>{invoiceDetail.issued_on || '—'}</dd></div>
-                  <div><dt>Vence</dt><dd>{invoiceDetail.due_on || '—'}</dd></div>
-                  <div><dt>Subtotal</dt><dd>{formatMoneyCents(invoiceDetail.subtotal_cents, invoiceDetail.currency)}</dd></div>
-                  <div><dt>IVA</dt><dd>{formatMoneyCents(invoiceDetail.tax_cents, invoiceDetail.currency)}</dd></div>
-                  <div><dt>Total</dt><dd>{formatMoneyCents(invoiceDetail.total_cents, invoiceDetail.currency)}</dd></div>
-                  {invoiceDetail.notes && <div><dt>Notas</dt><dd>{invoiceDetail.notes}</dd></div>}
+                  <div>
+                    <dt>Cliente</dt>
+                    <dd>
+                      {clients.find((client) => client.id === invoiceDetail.client_id)?.name ||
+                        'Cliente'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Estado</dt>
+                    <dd>{invoiceStatusLabels[invoiceDetail.status] || invoiceDetail.status}</dd>
+                  </div>
+                  <div>
+                    <dt>Emitida</dt>
+                    <dd>{invoiceDetail.issued_on || '—'}</dd>
+                  </div>
+                  <div>
+                    <dt>Vence</dt>
+                    <dd>{invoiceDetail.due_on || '—'}</dd>
+                  </div>
+                  <div>
+                    <dt>Subtotal</dt>
+                    <dd>
+                      {formatMoneyCents(invoiceDetail.subtotal_cents, invoiceDetail.currency)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>IVA</dt>
+                    <dd>{formatMoneyCents(invoiceDetail.tax_cents, invoiceDetail.currency)}</dd>
+                  </div>
+                  <div>
+                    <dt>Total</dt>
+                    <dd>{formatMoneyCents(invoiceDetail.total_cents, invoiceDetail.currency)}</dd>
+                  </div>
+                  {invoiceDetail.notes && (
+                    <div>
+                      <dt>Notas</dt>
+                      <dd>{invoiceDetail.notes}</dd>
+                    </div>
+                  )}
                 </dl>
               )}
               {detailTab === 'items' && (
                 <div className="admin-table-wrap">
                   <table className="admin-data-table">
-                    <thead><tr><th>Concepto</th><th>Cantidad</th><th>Precio unitario</th><th>IVA</th><th>Total línea</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Concepto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>IVA</th>
+                        <th>Total línea</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {(invoiceDetail.items || []).map((item) => {
                         const lineSubtotal = Number(item.unit_amount_cents) * Number(item.quantity);
-                        const lineTax = Number((BigInt(lineSubtotal) * BigInt(item.tax_rate_bp) + 5000n) / 10000n);
+                        const lineTax = Number(
+                          (BigInt(lineSubtotal) * BigInt(item.tax_rate_bp) + 5000n) / 10000n,
+                        );
                         return (
                           <tr key={item.id}>
                             <td>{item.description}</td>
                             <td>{item.quantity}</td>
-                            <td>{formatMoneyCents(item.unit_amount_cents, invoiceDetail.currency)}</td>
+                            <td>
+                              {formatMoneyCents(item.unit_amount_cents, invoiceDetail.currency)}
+                            </td>
                             <td>{Number(item.tax_rate_bp) / 100} %</td>
-                            <td>{formatMoneyCents(lineSubtotal + lineTax, invoiceDetail.currency)}</td>
+                            <td>
+                              {formatMoneyCents(lineSubtotal + lineTax, invoiceDetail.currency)}
+                            </td>
                           </tr>
                         );
                       })}
-                      {invoiceDetail.items?.length === 0 && <tr><td colSpan="5">No hay líneas cargadas.</td></tr>}
+                      {invoiceDetail.items?.length === 0 && (
+                        <tr>
+                          <td colSpan="5">No hay líneas cargadas.</td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -583,19 +632,42 @@ export default function BillingInvoices({ clients }) {
               {detailTab === 'payments' && (
                 <div className="admin-table-wrap">
                   <table className="admin-data-table">
-                    <thead><tr><th>Fecha</th><th>Medio</th><th>Estado</th><th>Importe</th><th>Registrado por</th><th>Referencia</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Fecha</th>
+                        <th>Medio</th>
+                        <th>Estado</th>
+                        <th>Importe</th>
+                        <th>Registrado por</th>
+                        <th>Referencia</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {(invoiceDetail.payments || []).map((payment) => (
                         <tr key={payment.id}>
                           <td>{new Date(payment.created_at).toLocaleString('es-UY')}</td>
                           <td>{formatPaymentMethod(payment.method)}</td>
-                          <td>{payment.status === 'approved' ? 'Aprobado' : payment.status === 'pending' ? 'Pendiente' : payment.status}</td>
+                          <td>
+                            {payment.status === 'approved'
+                              ? 'Aprobado'
+                              : payment.status === 'pending'
+                                ? 'Pendiente'
+                                : payment.status}
+                          </td>
                           <td>{formatMoneyCents(payment.amount_cents, payment.currency)}</td>
                           <td>{payment.recorded_by || 'Proveedor / sistema'}</td>
-                          <td>{payment.provider_payment_id || payment.provider_payload?.preference_id || '—'}</td>
+                          <td>
+                            {payment.provider_payment_id ||
+                              payment.provider_payload?.preference_id ||
+                              '—'}
+                          </td>
                         </tr>
                       ))}
-                      {invoiceDetail.payments?.length === 0 && <tr><td colSpan="6">Todavía no hay pagos registrados.</td></tr>}
+                      {invoiceDetail.payments?.length === 0 && (
+                        <tr>
+                          <td colSpan="6">Todavía no hay pagos registrados.</td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -603,17 +675,32 @@ export default function BillingInvoices({ clients }) {
               {detailTab === 'history' && (
                 <div className="admin-table-wrap">
                   <table className="admin-data-table">
-                    <thead><tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Cambios</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Fecha</th>
+                        <th>Actor</th>
+                        <th>Acción</th>
+                        <th>Cambios</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {invoiceHistory.map((entry) => (
                         <tr key={entry.id}>
                           <td>{new Date(entry.created_at).toLocaleString('es-UY')}</td>
                           <td>{entry.actor_email}</td>
                           <td>{entry.action}</td>
-                          <td><pre className="billing-audit-changes">{JSON.stringify(entry.changes, null, 2)}</pre></td>
+                          <td>
+                            <pre className="billing-audit-changes">
+                              {JSON.stringify(entry.changes, null, 2)}
+                            </pre>
+                          </td>
                         </tr>
                       ))}
-                      {invoiceHistory.length === 0 && <tr><td colSpan="4">No hay historial para esta factura.</td></tr>}
+                      {invoiceHistory.length === 0 && (
+                        <tr>
+                          <td colSpan="4">No hay historial para esta factura.</td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>

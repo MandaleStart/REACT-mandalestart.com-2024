@@ -62,7 +62,8 @@ export function filterPublicServices(services, query, status) {
 
   return services.filter((service) => {
     const matchesStatus =
-      status === 'all' || (status === 'archived' ? service.status === 'archived' : service.status !== 'archived');
+      status === 'all' ||
+      (status === 'archived' ? service.status === 'archived' : service.status !== 'archived');
     const searchableText = [service.title, service.category, service.slug]
       .filter(Boolean)
       .join(' ')

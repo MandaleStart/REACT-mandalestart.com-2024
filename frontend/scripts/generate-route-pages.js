@@ -1,91 +1,26 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer, loadEnv } from 'vite';
-import fallbackServiceCatalog from '../src/data/serviceCatalog.js';
-import normalizeServiceCatalog from '../src/data/normalizeServiceCatalog.js';
+import { createServer } from 'vite';
+import serviceCatalog from '../src/data/serviceCatalog.js';
 import { createSeoFiles } from '../src/seo/seoFiles.js';
 import { extractHeadElements } from '../src/seo/extractHeadElements.js';
-import { fallbackContact, normalizeContactConfig } from '../src/config/site.js';
+import { fallbackContact } from '../src/config/site.js';
 
 const projectDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputDirectory = path.join(projectDirectory, 'dist');
 const template = await readFile(path.join(outputDirectory, 'index.html'), 'utf8');
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
-
-async function loadPublicContactConfig() {
-  const env = loadEnv('production', projectDirectory, 'VITE_');
-  const apiBaseUrl = (
-    process.env.VITE_API_BASE_URL ||
-    env.VITE_API_BASE_URL ||
-    'http://localhost:4000'
-  ).replace(/\/$/, '');
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-
-  try {
-    const response = await fetch(`${apiBaseUrl}/api/site-config`, { signal: controller.signal });
-    if (!response.ok) throw new Error(`La API respondió con estado ${response.status}.`);
-    return normalizeContactConfig(await response.json());
-  } catch (error) {
-    console.warn(
-      `No se pudo cargar /api/site-config durante el build; se usará el contacto de respaldo (${error.message}).`,
-    );
-    return fallbackContact;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-async function loadPublicServiceCatalog() {
-  const env = loadEnv('production', projectDirectory, 'VITE_');
-  const apiBaseUrl = (
-    process.env.VITE_API_BASE_URL ||
-    env.VITE_API_BASE_URL ||
-    'http://localhost:4000'
-  ).replace(/\/$/, '');
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-
-  try {
-    const response = await fetch(`${apiBaseUrl}/api/services`, { signal: controller.signal });
-    if (!response.ok) throw new Error(`La API respondió con estado ${response.status}.`);
-    const services = await response.json();
-    if (!Array.isArray(services))
-      throw new Error('El catálogo recibido no tiene un formato válido.');
-    return normalizeServiceCatalog(services);
-  } catch (error) {
-    console.warn(
-      `No se pudo cargar /api/services durante el build; se usará el catálogo estático (${error.message}).`,
-    );
-    return fallbackServiceCatalog;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
+const siteConfig = fallbackContact;
 
 try {
-  const [siteConfig, serviceCatalog] = await Promise.all([
-    loadPublicContactConfig(),
-    loadPublicServiceCatalog(),
-  ]);
   const [renderer, metadata] = await Promise.all([
     vite.ssrLoadModule('/src/renderStaticPage.js'),
     vite.ssrLoadModule('/src/seo/metadata.js'),
   ]);
   const { getPageMetadata, IS_INDEXABLE_SITE, SITE_URL, staticPages } = metadata;
   const routes = [
-    ...Object.keys(staticPages).filter(
-      (route) =>
-        ![
-          '/admin',
-          '/client-area',
-          '/administracion',
-          '/area-cliente',
-          '/administracion/configuraciones',
-          '/administracion/configuraciones/catalogo',
-        ].includes(route),
-    ),
+    ...Object.keys(staticPages),
     ...serviceCatalog.map(({ slug }) => `/services/${slug}`),
   ];
 

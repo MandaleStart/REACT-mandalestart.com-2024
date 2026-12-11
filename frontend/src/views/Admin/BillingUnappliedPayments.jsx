@@ -79,7 +79,12 @@ export default function BillingUnappliedPayments() {
           <h2>Pagos para revisar</h2>
           <p>Estos pagos aprobados no pudieron asociarse automáticamente a una factura.</p>
         </div>
-        <button className="admin-secondary-button" type="button" onClick={load} disabled={Boolean(busy)}>
+        <button
+          className="admin-secondary-button"
+          type="button"
+          onClick={load}
+          disabled={Boolean(busy)}
+        >
           Actualizar
         </button>
       </header>
@@ -128,7 +133,8 @@ export default function BillingUnappliedPayments() {
                       .filter((invoice) => invoice.currency === payment.currency)
                       .map((invoice) => (
                         <option key={invoice.id} value={invoice.id}>
-                          {invoice.number} · {invoice.client_id} · {formatMoneyCents(invoice.total_cents, invoice.currency)}
+                          {invoice.number} · {invoice.client_id} ·{' '}
+                          {formatMoneyCents(invoice.total_cents, invoice.currency)}
                         </option>
                       ))}
                   </select>

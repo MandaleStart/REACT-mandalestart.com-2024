@@ -31,7 +31,8 @@ export const serviceCatalog = [
     icon: 'globe',
     title: 'Hosting web',
     category: 'Alojamiento',
-    description: 'Alojamiento para tu sitio, con copias de seguridad y soporte cuando lo necesites.',
+    description:
+      'Alojamiento para tu sitio, con copias de seguridad y soporte cuando lo necesites.',
     summary: 'Tu sitio en línea y alguien que se ocupa del servidor.',
     details: [
       'Revisamos dónde está alojado el sitio, qué dominio utiliza y si hay correo u otros servicios vinculados que deban seguir funcionando durante cualquier cambio.',
@@ -41,12 +42,7 @@ export const serviceCatalog = [
     outcome: 'Tu sitio queda alojado con el mantenimiento y las copias de seguridad que definimos.',
     price: 'Presupuesto a medida',
     points: ['Alojamiento', 'Copias de seguridad', 'Soporte técnico'],
-    includes: [
-      'Alojamiento',
-      'Copias de seguridad',
-      'Revisión del rendimiento',
-      'Soporte técnico',
-    ],
+    includes: ['Alojamiento', 'Copias de seguridad', 'Revisión del rendimiento', 'Soporte técnico'],
   },
   {
     slug: 'email',

@@ -92,7 +92,7 @@ test('keeps public page titles and descriptions within search snippet lengths', 
   );
 });
 
-test('gives each portal section a distinct title while keeping it private', () => {
+test('does not expose metadata for retired admin and client routes', () => {
   const metadata = buildMetadata({ VITE_INDEXABLE_SITE: 'true' });
   const paths = [
     '/administracion/dashboard',
@@ -114,24 +114,25 @@ test('gives each portal section a distinct title while keeping it private', () =
   ];
   const pages = paths.map((path) => metadata.getPageMetadata(path));
 
-  assert.equal(new Set(pages.map((page) => page.title)).size, paths.length);
   assert.ok(pages.every((page) => page.robots === 'noindex, nofollow'));
-  assert.ok(pages.every((page) => !page.title.startsWith('Página no encontrada')));
+  assert.ok(pages.every((page) => page.title.startsWith('Página no encontrada')));
 });
 
-test('always keeps private and non-public pages out of search indexes', () => {
+test('keeps unknown and retired routes out of search indexes', () => {
   for (const env of [
     {},
     { VITE_SITE_URL: 'https://mandalestart.com', VITE_INDEXABLE_SITE: 'true' },
     { VITE_SITE_URL: 'https://dev.mandalestart.com', VITE_INDEXABLE_SITE: 'false' },
   ]) {
     const metadata = buildMetadata(env);
-    assert.equal(metadata.staticPages['/login'].robots, 'noindex, nofollow');
     assert.equal(metadata.getPageMetadata('/login').robots, 'noindex, nofollow');
     assert.equal(metadata.getPageMetadata('/perfil').robots, 'noindex, nofollow');
     assert.equal(metadata.getPageMetadata('/admin').robots, 'noindex, nofollow');
     assert.equal(metadata.getPageMetadata('/administracion').robots, 'noindex, nofollow');
-    assert.equal(metadata.getPageMetadata('/administracion/configuraciones').robots, 'noindex, nofollow');
+    assert.equal(
+      metadata.getPageMetadata('/administracion/configuraciones').robots,
+      'noindex, nofollow',
+    );
     assert.equal(
       metadata.getPageMetadata('/administracion/configuraciones/catalogo').robots,
       'noindex, nofollow',
@@ -141,6 +142,9 @@ test('always keeps private and non-public pages out of search indexes', () => {
     assert.equal(metadata.getPageMetadata('/comments').robots, 'noindex, nofollow');
     assert.equal(metadata.getPageMetadata('/cv').title, 'Página no encontrada | MandaleStart');
     assert.equal(metadata.getPageMetadata('/cv').robots, 'noindex, nofollow');
+    assert.ok(!Object.hasOwn(metadata.staticPages, '/login'));
+    assert.ok(!Object.hasOwn(metadata.staticPages, '/admin'));
+    assert.ok(!Object.hasOwn(metadata.staticPages, '/area-cliente'));
   }
 });
 

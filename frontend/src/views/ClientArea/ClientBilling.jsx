@@ -125,7 +125,7 @@ export default function ClientBilling({ firebaseUser, invoiceId }) {
                 ? 'error-box'
                 : invoice.payment_status === 'approved'
                   ? 'client-success-box'
-                    : 'client-payment-pending'
+                  : 'client-payment-pending'
             }
             role={invoice.payment_status === 'rejected' ? 'alert' : 'status'}
           >

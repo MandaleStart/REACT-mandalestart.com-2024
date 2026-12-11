@@ -25,38 +25,26 @@ const Privacy = () => {
       <section className="privacy-section about-panel">
         <h2>Formulario de contacto</h2>
         <p>
-          Si me escribís por el formulario, se envían tu nombre, tu email, el servicio de interés y
-          tu mensaje a mi servidor. Ahí se comprueba que los datos sean válidos y que no se trate de
-          spam. El proveedor SMTP configurado en el servidor procesa el envío y el mensaje llega a
-          mi casilla de correo. El sitio no guarda el mensaje en la base PostgreSQL; lo uso para
-          responderte y, si trabajamos juntos, para gestionar el servicio. El mensaje pasa por los
-          proveedores técnicos necesarios para enviarlo y recibirlo.
+          Si enviás una consulta, el sitio transmite tu nombre, email, servicio de interés y mensaje
+          al servidor para validar y filtrar spam, y luego enviarlo a mi casilla mediante el
+          proveedor de correo configurado. No se guarda el mensaje en la base de datos del sitio.
+          También podés contactarme directamente por email; en ese caso, tu consulta se procesa a
+          través de tu proveedor de correo y el mío.
         </p>
         <p>
-          El mensaje puede permanecer en mi casilla mientras sea necesario para responder y dar
-          seguimiento a la consulta. El plazo máximo de conservación debe confirmarse antes de
-          publicar esta política.{' '}
-          {/* TODO(owner): confirmar el plazo de conservación de consultas y mensajes. */}
-        </p>
-      </section>
-
-      <section className="privacy-section about-panel">
-        <h2>Área de clientes</h2>
-        <p>
-          Si tenés cuenta, Firebase Authentication procesa tu email, nombre y datos de acceso según
-          el método de inicio disponible (email y contraseña o, si está habilitado, Google). La
-          ficha de cliente se guarda en PostgreSQL e incluye los datos de contacto y los servicios y
-          proyectos asociados. La API limita el acceso a la persona asociada a la ficha y al
-          administrador. Para mantener tu sesión iniciada, el navegador guarda datos de sesión en tu
-          dispositivo.
+          La consulta se conserva en las casillas de correo solo durante el tiempo necesario para
+          responder y dar seguimiento. Si no se inicia un trabajo, se elimina una vez cerrada la
+          consulta, salvo que exista una obligación legal de conservarla.
         </p>
       </section>
 
       <section className="privacy-section about-panel">
         <h2>Medición del sitio</h2>
         <p>
-          Uso Vercel Speed Insights para medir el rendimiento técnico de las páginas.{' '}
-          {/* [TODO: confirmar con la documentación de Vercel qué datos recoge y si se asocian a personas.] */}
+          Uso Vercel Speed Insights para medir el rendimiento técnico. La medición es provista por
+          Vercel y puede procesar datos técnicos de navegación según sus políticas de privacidad.
+          Revisá la información del proveedor para conocer los datos exactos y sus plazos de
+          conservación.
         </p>
       </section>
 
@@ -72,14 +60,13 @@ const Privacy = () => {
         <h2>Tus derechos</h2>
         <p>
           Podés pedirme acceso, rectificación o eliminación de tus datos escribiendo a{' '}
-          <a href={emailUrl}>{contact.email}</a>.{' '}
-          {/* TODO(owner): confirmar el plazo y el procedimiento para responder solicitudes de derechos. */}
+          <a href={emailUrl}>{contact.email}</a>. Te responderé dentro de los plazos aplicables.
         </p>
       </section>
 
       <section className="privacy-section about-panel">
         <h2>Última actualización</h2>
-        <p>26 de octubre de 2026</p>
+        <p>9 de noviembre de 2026</p>
       </section>
     </main>
   );

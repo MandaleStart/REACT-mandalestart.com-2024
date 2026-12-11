@@ -1,9 +1,6 @@
-import { lazy, Suspense, useContext, useEffect, useState } from 'react';
+import { lazy, Suspense, useContext, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { onAuthStateChanged } from 'firebase/auth';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-
-import { auth } from './firebase';
 
 import './App.css';
 
@@ -17,18 +14,12 @@ import Privacy from './views/Privacy/Privacy';
 import Navbar from './components/NavBar/NavBar';
 import Footer from './components/Footer/Footer';
 import Seo from './components/Seo/Seo';
-import ClientAreaContext from './components/ClientAreaContext';
-import AdminContext from './components/AdminContext';
 import StaticRouteComponentsContext from './components/StaticRouteComponentsContext';
 
 const loadAboutMe = () => import('./views/Aboutme/AboutMe');
 const AboutMe = lazy(loadAboutMe);
 const loadProjects = () => import('./views/Projects/Projects');
 const Projects = lazy(loadProjects);
-const loadClientArea = () => import('./views/ClientArea/ClientArea');
-const ClientArea = lazy(loadClientArea);
-const loadAdmin = () => import('./views/Admin/Admin');
-const Admin = lazy(loadAdmin);
 function RouteFocusManager() {
   const { pathname } = useLocation();
 
@@ -55,92 +46,10 @@ function RouteFocusManager() {
   }, [pathname]);
 }
 
-function LoginRouter() {
-  const ClientAreaComponent = useContext(ClientAreaContext) || ClientArea;
-  const AdminComponent = useContext(AdminContext) || Admin;
-  const { pathname } = useLocation();
-  const isAdminRoute = pathname.startsWith('/administracion');
-  const isClientRoute = pathname.startsWith('/area-cliente');
-  const requiredRole = isAdminRoute ? 'admin' : isClientRoute ? 'client' : null;
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [authReady, setAuthReady] = useState(false);
-
-  useEffect(() => {
-    if (!auth) {
-      setAuthReady(true);
-      setIsAdmin(false);
-      setIsAuthenticated(false);
-      return undefined;
-    }
-
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        setIsAdmin(false);
-        setIsAuthenticated(false);
-        setAuthReady(true);
-        return;
-      }
-
-      setAuthReady(false);
-      setIsAuthenticated(true);
-      try {
-        const tokenResult = await user.getIdTokenResult(true);
-        setIsAdmin(tokenResult.claims.admin === true);
-      } catch {
-        setIsAdmin(false);
-      } finally {
-        setAuthReady(true);
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  if (!authReady) {
-    return (
-      <main className="page-shell" aria-live="polite">
-        Comprobando permisos…
-      </main>
-    );
-  }
-
-  if (!requiredRole) {
-    return isAuthenticated ? (
-      <Navigate to={isAdmin ? '/administracion' : '/area-cliente'} replace />
-    ) : (
-      <ClientAreaComponent />
-    );
-  }
-
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-
-  if (isAdmin !== (requiredRole === 'admin')) {
-    return <Navigate to={isAdmin ? '/administracion' : '/area-cliente'} replace />;
-  }
-
-  if (!isAdmin) return <ClientAreaComponent />;
-  return <AdminComponent />;
-}
-
-function LegacyConfigurationsRedirect() {
-  const { pathname, search, hash } = useLocation();
-  const suffix = pathname.slice('/configuraciones'.length);
-  return (
-    <Navigate
-      to={`/administracion/configuraciones${suffix}${search}${hash}`}
-      replace
-    />
-  );
-}
-
 function App() {
   const staticRouteComponents = useContext(StaticRouteComponentsContext);
-  const { pathname } = useLocation();
   const AboutMeComponent = staticRouteComponents.AboutMe || AboutMe;
   const ProjectsComponent = staticRouteComponents.Projects || Projects;
-  const isPortalRoute =
-    pathname.startsWith('/administracion') || pathname.startsWith('/area-cliente');
 
   return (
     <>
@@ -150,11 +59,7 @@ function App() {
           Saltar al contenido
         </a>
         <Navbar />
-        <div
-          className={`page-shell${isPortalRoute ? ' page-shell--portal' : ''}`}
-          id="contenido"
-          tabIndex="-1"
-        >
+        <div className="page-shell" id="contenido" tabIndex="-1">
           <RouteFocusManager />
           <Suspense
             fallback={
@@ -173,45 +78,6 @@ function App() {
               <Route path="/comments" element={<Navigate to="/projects" replace />} />
               <Route path="/files" element={<Navigate to="/aboutme" replace />} />
               <Route path="/privacidad" element={<Privacy />} />
-              <Route
-                path="/login"
-                element={
-                  <Suspense
-                    fallback={
-                      <main className="page-shell" aria-live="polite">
-                        Cargando acceso…
-                      </main>
-                    }
-                  >
-                    <LoginRouter />
-                  </Suspense>
-                }
-              />
-              <Route path="/perfil" element={<Navigate to="/login" replace />} />
-              <Route
-                path="/area-cliente/*"
-                element={
-                  <Suspense fallback={<main className="page-shell">Cargando área de clientes…</main>}>
-                    <LoginRouter />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/administracion/*"
-                element={
-                  <Suspense fallback={<main className="page-shell">Cargando administración…</main>}>
-                    <LoginRouter />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/configuraciones/*"
-                element={
-                  <LegacyConfigurationsRedirect />
-                }
-              />
-              <Route path="/admin" element={<Navigate to="/administracion" replace />} />
-              <Route path="/client-area" element={<Navigate to="/area-cliente" replace />} />
               <Route path="*" element={<ErrorPage />} />
             </Routes>
           </Suspense>

@@ -1,0 +1,26 @@
+[Unit]
+Description=MandaleStart public API
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=mandalestart
+Group=mandalestart
+WorkingDirectory=/opt/mandalestart/backend
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/mandalestart/backend.env
+ExecStart=/usr/bin/node /opt/mandalestart/backend/src/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

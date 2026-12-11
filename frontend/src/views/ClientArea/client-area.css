@@ -29,8 +29,8 @@
   letter-spacing: -0.05em;
 }
 
-.login-card>p,
-.client-state-card>p {
+.login-card > p,
+.client-state-card > p {
   color: rgba(224, 233, 255, 0.8);
   line-height: 1.75;
 }
@@ -111,7 +111,7 @@
 }
 
 .login-card button,
-.client-state-actions>* {
+.client-state-actions > * {
   min-height: 46px;
 }
 
@@ -313,7 +313,7 @@
   border-bottom: 1px solid rgba(153, 170, 255, 0.12);
 }
 
-.service-grid>div {
+.service-grid > div {
   display: grid;
   gap: 0.4rem;
 }
@@ -536,8 +536,8 @@
   color: #f5f9ff;
 }
 
-.client-project-header>span,
-.client-project-card>p,
+.client-project-header > span,
+.client-project-card > p,
 .client-project-progress-label,
 .client-empty-state {
   color: rgba(220, 232, 255, 0.72);
@@ -947,7 +947,6 @@
 }
 
 @media (max-width: 900px) {
-
   .client-hero,
   .client-grid,
   .client-area-layout {
@@ -1054,7 +1053,6 @@
 }
 
 @media (max-width: 560px) {
-
   .stats-grid,
   .services-client-list {
     grid-template-columns: 1fr;
@@ -1081,7 +1079,7 @@
     width: 100%;
   }
 
-  .client-state-actions>* {
+  .client-state-actions > * {
     justify-content: center;
     text-align: center;
   }

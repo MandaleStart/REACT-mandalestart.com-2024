@@ -1,23 +1,15 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
 import { SITE } from '../../config/site';
-import { auth } from '../../firebase';
 import './navbar.css';
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [navUser, setNavUser] = useState(null);
   const { pathname } = useLocation();
   const dropdownRefs = useRef({});
   const triggerRefs = useRef({});
   const mobileTriggerRef = useRef(null);
-
-  useEffect(() => {
-    if (!auth) return undefined;
-    return onAuthStateChanged(auth, setNavUser);
-  }, []);
 
   useEffect(() => {
     setOpenMenu('');
@@ -71,8 +63,6 @@ const Navbar = () => {
   ];
 
   const serviceLinks = SITE.services.menu;
-
-  const moreLinks = [{ to: '/login', label: SITE.nav.clientArea }];
 
   const toggleMenu = (menu) => {
     setOpenMenu((currentMenu) => (currentMenu === menu ? '' : menu));
@@ -146,46 +136,6 @@ const Navbar = () => {
               </div>
 
               <div className="navbar-actions">
-                {navUser ? (
-                  <NavLink
-                    className="nav-link nav-account-link"
-                    to="/login"
-                    onClick={closeMenus}
-                    aria-label={`Mi cuenta: ${navUser.displayName || navUser.email}`}
-                    title={navUser.displayName || navUser.email}
-                  >
-                    {navUser.displayName || navUser.email || 'Mi perfil'}
-                  </NavLink>
-                ) : (
-                  <div
-                    className={`nav-dropdown${openMenu === 'more' ? ' is-open' : ''}`}
-                    id="more-dropdown"
-                    ref={(element) => {
-                      dropdownRefs.current.more = element;
-                    }}
-                  >
-                    <button
-                      type="button"
-                      className="nav-link nav-dropdown-toggle"
-                      aria-expanded={openMenu === 'more'}
-                      aria-controls="more-menu"
-                      ref={(element) => {
-                        triggerRefs.current.more = element;
-                      }}
-                      onClick={() => toggleMenu('more')}
-                    >
-                      Acceso
-                    </button>
-                    <div className="nav-dropdown-menu" id="more-menu">
-                      {moreLinks.map(({ to, label }) => (
-                        <NavLink key={to} className="nav-dropdown-link" to={to} onClick={closeMenus}>
-                          {label}
-                        </NavLink>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
                 <NavLink className="nav-cta" to="/contact" onClick={closeMenus}>
                   {SITE.brand.ctaLabel}
                 </NavLink>

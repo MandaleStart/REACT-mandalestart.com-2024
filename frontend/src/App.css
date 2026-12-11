@@ -192,8 +192,8 @@
   line-height: 1.5;
 }
 
-.footer-links>a,
-.footer-contact>a {
+.footer-links > a,
+.footer-contact > a {
   display: flex;
   align-items: center;
   min-height: 36px;

@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseReady } from '../../../firebase';
-import {
-  getAdminClients,
-  getAdminDashboard,
-  getAdminUsers,
-} from '../../../services/adminApi';
+import { getAdminClients, getAdminDashboard, getAdminUsers } from '../../../services/adminApi';
 import { expiredSessionMessage, isSessionError } from '../adminModel';
 
 export default function useAdminData() {
@@ -42,11 +38,13 @@ export default function useAdminData() {
       getAdminDashboard(),
     ]);
     setClients(clientList);
-    setDashboard(adminDashboard || {
-      overview: { clients: 0, activeServices: 0, projects: 0, priorityItems: 0 },
-      priorityItems: [],
-      recentClients: [],
-    });
+    setDashboard(
+      adminDashboard || {
+        overview: { clients: 0, activeServices: 0, projects: 0, priorityItems: 0 },
+        priorityItems: [],
+        recentClients: [],
+      },
+    );
     try {
       setUsers(await getAdminUsers());
       setUsersError('');

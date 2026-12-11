@@ -1,0 +1,20 @@
+[Unit]
+Description=Update the MandaleStart API DNS record
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mandalestart
+Group=mandalestart
+WorkingDirectory=/opt/mandalestart/backend
+EnvironmentFile=/etc/mandalestart/spaceship-ddns.env
+ExecStart=/usr/bin/python3 /opt/mandalestart/backend/deploy/spaceship-ddns.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

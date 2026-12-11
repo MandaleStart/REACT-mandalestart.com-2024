@@ -27,14 +27,7 @@ export function createSeoFiles({ siteUrl, isIndexable, routes, getPageMetadata, 
     '</urlset>',
     '',
   ].join('\n');
-  const robots = [
-    'User-agent: *',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /client-area',
-    `Sitemap: ${siteUrl}/sitemap.xml`,
-    '',
-  ].join('\n');
+  const robots = ['User-agent: *', 'Allow: /', `Sitemap: ${siteUrl}/sitemap.xml`, ''].join('\n');
 
   return { robots, sitemap };
 }

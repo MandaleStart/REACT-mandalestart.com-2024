@@ -41,7 +41,7 @@ const steps = [
   {
     number: '04',
     title: 'Me quedo a tu lado',
-    text: 'Si después necesitás cambios, mantenimiento o ayuda, me escribís desde tu área de cliente.',
+    text: 'Si después necesitás cambios, mantenimiento o ayuda, me escribís directamente.',
   },
 ];
 
@@ -53,8 +53,7 @@ const Home = () => {
       <section className="hero-section">
         <div className="hero-copy">
           <h1>
-            {SITE.home.heroTitle}{' '}
-            <span className="gradient-text">{SITE.home.heroHighlight}</span>
+            {SITE.home.heroTitle} <span className="gradient-text">{SITE.home.heroHighlight}</span>
           </h1>
           <p>{SITE.home.intro}</p>
 

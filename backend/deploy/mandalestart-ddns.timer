@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the MandaleStart API dynamic DNS record regularly
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=mandalestart-ddns.service
+
+[Install]
+WantedBy=timers.target

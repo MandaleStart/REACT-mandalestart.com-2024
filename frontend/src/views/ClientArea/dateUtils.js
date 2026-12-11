@@ -15,7 +15,8 @@ function parseDate(value) {
     date.getUTCFullYear() !== year ||
     date.getUTCMonth() !== month - 1 ||
     date.getUTCDate() !== day
-  ) return null;
+  )
+    return null;
   return timestamp;
 }
 
